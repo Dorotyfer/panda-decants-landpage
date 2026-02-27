@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐼 El Panda Perfumería · decants de perfume</title>
+  <!-- Fuente Inter (moderna y limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (iconos minimalistas) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Reset y base — estilo minimalista, aire elegante */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fbfaf8;  /* blanco roto suave */
+      color: #1e1e1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Tipografías limpias */
+    h1, h2, h3 {
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    /* ----- HEADER (nav) ----- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid #ece9e5;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 300;
+      color: #2b2b2b;
+    }
+
+    .logo span {
+      font-weight: 500;
+      color: #3a3a3a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3b3b3b;
+      font-weight: 400;
+      font-size: 1rem;
+      transition: color 0.2s;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: #856e51;
+      border-bottom-color: #d4c2b0;
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 100px 0 80px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 350;
+      max-width: 1000px;
+      margin-bottom: 24px;
+      color: #222;
+    }
+
+    .hero h1 i {
+      font-style: normal;
+      color: #7f6a55;           /* toque cálido */
+      font-weight: 380;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #5f5f5f;
+      max-width: 680px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #232323;
+      color: white;
+      padding: 14px 42px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 450;
+      font-size: 1.05rem;
+      border: none;
+      transition: background-color 0.25s, transform 0.1s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .btn:hover {
+      background-color: #4d4035;
+      transform: scale(1.02);
+    }
+
+    /* ----- SECCIÓN PRODUCTOS (grid) ----- */
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 340;
+      text-align: center;
+      margin: 70px 0 45px;
+      color: #222;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px 25px;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border-radius: 28px;
+      padding: 28px 22px 30px;
+      border: 1px solid #f0ede8;
+      transition: all 0.25s ease;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.01);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -8px rgba(0,0,0,0.05);
+      border-color: #dad3cb;
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(140deg, #f6f2ec, #ede7df);
+      border-radius: 24px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #907f6b;
+      font-size: 3.5rem;
+      transition: background 0.2s;
+    }
+
+    .product-card:hover .product-image {
+      background: linear-gradient(140deg, #f0e9e0, #e4dbd0);
+    }
+
+    .product-name {
+      font-size: 1.4rem;
+      font-weight: 450;
+      margin-bottom: 5px;
+      color: #232323;
+    }
+
+    .product-brand {
+      color: #8f8a84;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .product-price {
+      font-size: 1.7rem;
+      font-weight: 300;
+      margin: 18px 0 22px;
+      color: #2b2b2b;
+    }
+
+    .product-price span {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #a7a7a7;
+      margin-left: 4px;
+    }
+
+    .btn-small {
+      background-color: transparent;
+      border: 1px solid #2d2d2d;
+      color: #2d2d2d;
+      padding: 10px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 480;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-small:hover {
+      background-color: #2d2d2d;
+      color: white;
+      border-color: #2d2d2d;
+    }
+
+    /* ----- SECCIÓN ABOUT (panda) ----- */
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 70px;
+      padding: 100px 0 80px;
+      border-top: 1px solid #ece9e5;
+      margin-top: 30px;
+    }
+
+    .about-text {
+      flex: 1.2;
+    }
+
+    .about-text h2 {
+      font-size: 2.8rem;
+      font-weight: 320;
+      margin-bottom: 25px;
+      color: #222;
+      line-height: 1.2;
+    }
+
+    .about-text p {
+      color: #555;
+      margin-bottom: 25px;
+      font-size: 1.18rem;
+      font-weight: 350;
+      max-width: 550px;
+    }
+
+    .about-icon {
+      flex: 0 0 220px;
+      text-align: center;
+      font-size: 10rem;
+      line-height: 1;
+      opacity: 0.75;
+      color: #b9aa99;
+      transform: rotate(2deg);
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      border-top: 1px solid #e8e2da;
+      padding: 55px 0 45px;
+      margin-top: 40px;
+      text-align: center;
+      color: #8b847c;
+      font-weight: 300;
+    }
+
+    .footer .social {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .footer .social a {
+      color: #958e86;
+      font-size: 1.8rem;
+      transition: color 0.2s;
+    }
+
+    .footer .social a:hover {
+      color: #3a322b;
+    }
+
+    .footer p {
+      font-size: 0.98rem;
+    }
+
+    /* ----- RESPONSIVE (mobile first adaptado) ----- */
+    @media (max-width: 800px) {
+      .container {
+        padding: 0 24px;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px 0;
+      }
+      .nav-links {
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero {
+        padding: 70px 0 50px;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      .hero p {
+        font-size: 1.15rem;
+      }
+      .about {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 70px 0;
+      }
+      .about-text p {
+        max-width: none;
+      }
+      .about-icon {
+        font-size: 8rem;
+        flex: none;
+      }
+      .section-title {
+        font-size: 2rem;
+        margin: 50px 0 35px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        gap: 24px;
+      }
+      .product-card {
+        padding: 22px 16px;
+      }
+      .btn, .btn-small {
+        padding: 10px 24px;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* pequeño detalle: el panda siempre visible */
+    .logo i, .about-icon i {
+      font-style: normal;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER con esencia panda -->
+    <nav class="navbar">
+      <div class="logo">
+        <span>🐼</span> El Panda <span>Perfumería</span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Inicio</a>
+        <a href="#">Decants</a>
+        <a href="#">Novedades</a>
+        <a href="#">Contacto</a>
+      </div>
+    </nav>
+
+    <!-- HERO: mensaje claro y atractivo -->
+    <section class="hero">
+      <h1>
+        Pequeños formatos, <i>grandes fragancias</i>
+      </h1>
+      <p>
+        Decants de perfumes de nicho y diseñador. Descubre, prueba y elige tu favorito antes de comprar el frasco completo.
+      </p>
+      <a href="#" class="btn">Explorar decants</a>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS (grid minimal) -->
+    <h2 class="section-title">Decants destacados</h2>
+    <div class="product-grid">
+      <!-- producto 1 -->
+      <div class="product-card">
+        <div class="product-image"><i class="fas fa-flask"></i></div>
+        <div class="product-name">Bleu de Chanel</div>
+        <div class="product-brand">Chanel</div>
+        <div class="product-price">12,90<span>10ml</span></div>
+        <a href="#" class="btn-small">Añadir</a>
+      </div>
+      <!-- producto 2 -->
+      <div class="product-card">
+        <div class="product-image"><i class="fas fa-spray-can-sparkles"></i></div>
+        <div class="product-name">Santal 33</div>
+        <div class="product-brand">Le Labo</div>
+        <div class="product-price">15,90<span>10ml</span></div>
+        <a href="#" class="btn-small">Añadir</a>
+      </div>
+      <!-- producto 3 -->
+      <div class="product-card">
+        <div class="product-image"><i class="fas fa-wine-bottle"></i></div>
+        <div class="product-name">Aventus</div>
+        <div class="product-brand">Creed</div>
+        <div class="product-price">19,90<span>10ml</span></div>
+        <a href="#" class="btn-small">Añadir</a>
+      </div>
+      <!-- producto 4 -->
+      <div class="product-card">
+        <div class="product-image"><i class="fas fa-mortar-pestle"></i></div>
+        <div class="product-name">La Vie Est Belle</div>
+        <div class="product-brand">Lancôme</div>
+        <div class="product-price">11,50<span>10ml</span></div>
+        <a href="#" class="btn-small">Añadir</a>
+      </div>
+    </div>
+
+    <!-- ABOUT: el toque del panda con olfato fino -->
+    <section class="about">
+      <div class="about-text">
+        <h2>Un panda con olfato<br>fino y exigente</h2>
+        <p>🐼 Seleccionamos los mejores extractos y esencias para que puedas explorar tu personalidad olfativa sin compromiso. Pequeños decants, grandes experiencias.</p>
+        <p>Madrid · esencia artesana · fragancias de autor</p>
+        <a href="#" class="btn-small">Sobre nosotros</a>
+      </div>
+      <div class="about-icon">
+        🐼
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER sencillo con redes -->
+  <footer class="footer">
+    <div class="social">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <p>© 2025 El Panda Perfumería · decants de perfume</p>
+    <p style="margin-top: 18px; opacity: 0.7;">🐾 Madrid · aroma · panda style 🐾</p>
+  </footer>
+</body>
+</html>
